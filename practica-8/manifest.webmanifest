@@ -1,0 +1,13 @@
+{
+  "name": "Calculadora de compras",
+  "short_name": "Compras",
+  "description": "Calcula subtotal, descuento e impuesto de una compra.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#102a43",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

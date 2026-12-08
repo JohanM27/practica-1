@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Calcula subtotal, descuentos e impuesto de una compra.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Calculadora de compras</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="intro">
+        <p class="eyebrow">Práctica 8 · DevOps y CI/CD</p>
+        <h1>Calculadora de compras</h1>
+        <p class="lead">Revisa el total de tu pedido con descuentos e impuestos claros.</p>
+      </header>
+
+      <form id="purchase-form" class="card" novalidate>
+        <div class="form-heading">
+          <div>
+            <h2>Tu pedido</h2>
+            <p>Agrega productos y elige el tipo de cliente.</p>
+          </div>
+          <label class="customer-field" for="customer-type">
+            Cliente
+            <select id="customer-type" name="customerType">
+              <option value="regular">Regular</option>
+              <option value="premium">Premium</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="product-list" class="product-list" aria-label="Productos del pedido"></div>
+        <button id="add-product" class="button button-secondary" type="button">+ Agregar producto</button>
+        <p class="rule-note">Premium: 10 % de descuento desde L 1,000. Impuesto: 15 % después del descuento.</p>
+        <button class="button button-primary" type="submit">Calcular total</button>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </form>
+
+      <section id="result" class="card result" aria-live="polite" aria-atomic="true" hidden>
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">Resumen</p>
+            <h2>Desglose de compra</h2>
+          </div>
+          <span id="result-badge" class="badge">Listo</span>
+        </div>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div><dt>Descuento</dt><dd id="discount"></dd></div>
+          <div><dt>Impuesto</dt><dd id="tax"></dd></div>
+          <div class="grand-total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+      </section>
+
+      <footer class="footer">
+        <span>Los cálculos se realizan en este dispositivo.</span>
+        <span id="connection-status" role="status">Conectado</span>
+      </footer>
+    </main>
+    <script src="./calculator.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
