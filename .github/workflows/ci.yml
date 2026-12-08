@@ -1,0 +1,57 @@
+name: CI y despliegue
+
+on:
+  push:
+    branches: [main, feature/practica-8]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Pruebas y revisión de sintaxis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ejecutar pruebas existentes
+        run: npm test --prefix practica-5
+      - name: Probar reglas de la calculadora web
+        run: node --test practica-8/calculator.test.js
+      - name: Revisar sintaxis JavaScript
+        run: |
+          node --check practica-8/app.js
+          node --check practica-8/calculator.js
+          node --check practica-8/sw.js
+
+  desplegar:
+    name: Publicar en GitHub Pages
+    needs: validar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Preparar sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: practica-8
+      - name: Desplegar
+        id: deployment
+        uses: actions/deploy-pages@v4
